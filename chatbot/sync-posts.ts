@@ -158,13 +158,14 @@ export class Dify {
     }
   }
 
-  /** Pass technique for the first document only. Later ones follow the knowledge base. */
-  async create(post: Post, technique?: string): Promise<string> {
+  /** Dify rejects a new document that has no indexing_technique. */
+  async create(post: Post, technique: string): Promise<string> {
     const result = await this.request("POST", "/document/create-by-text", {
       name: documentName(post),
       text: post.text,
       process_rule: CHUNKING,
-      ...(technique && { indexing_technique: technique, doc_form: "text_model" }),
+      indexing_technique: technique,
+      doc_form: "text_model",
     });
     return result.batch;
   }
@@ -202,8 +203,7 @@ export async function sync(posts: Post[], dify: Dify, technique: string): Promis
   const batches: [string, string][] = [];
 
   for (const post of plan.create) {
-    const first = !documents.length && !batches.length;
-    batches.push([await dify.create(post, first ? technique : undefined), post.path]);
+    batches.push([await dify.create(post, technique), post.path]);
     console.log(`Added ${post.path}`);
   }
   for (const { id, post } of plan.update) {
