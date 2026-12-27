@@ -2,4 +2,4 @@
 title: "Blog"
 ---
 
-Short posts about pickleball. They are also the knowledge behind the pickleball chatbot on this site.
+Short posts about pickleball. They are also the knowledge behind a pickleball chatbot I built in Dify.

@@ -1,6 +1,7 @@
+{{ with site.Params.dify.token }}
 <script>
  window.difyChatbotConfig = {
-  token: {{ site.Params.dify.token }},
+  token: {{ . }},
   baseUrl: 'https://udify.app',
   inputs: {
     // You can define the inputs from the Start node here
@@ -20,7 +21,7 @@
 </script>
 <script
  src="https://udify.app/embed.min.js"
- id="{{ site.Params.dify.token }}"
+ id="{{ . }}"
  defer>
 </script>
 <style>
@@ -32,3 +33,4 @@
     height: 40rem !important;
   }
 </style>
+{{ end }}
