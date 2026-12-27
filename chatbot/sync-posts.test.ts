@@ -88,7 +88,7 @@ test("adds, updates and removes posts, and does nothing when nothing changed", a
   await sync([post("a"), post("b")], dify, "high_quality");
   assert.equal(documents.length, 2);
   assert.equal(calls[0].body.indexing_technique, "high_quality");
-  assert.equal(calls[1].body.indexing_technique, undefined);
+  assert.equal(calls[1].body.indexing_technique, "high_quality");
 
   calls = [];
   await sync([post("a"), post("b")], dify, "high_quality");
