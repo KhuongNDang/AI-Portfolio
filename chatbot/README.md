@@ -1,4 +1,6 @@
-# The chatbot on this site
+# The pickleball chatbot in Dify
+
+The chatbot is private, so the site has no chat bubble. To add one, put the token from Dify's embed code in `config/_default/params.toml` under `[dify]`.
 
 The posts in `content/posts` are what the chatbot knows. When a change to them reaches `main`, the workflow [Sync posts to Dify](../.github/workflows/sync-dify.yaml) sends new and edited posts to a Dify knowledge base and removes deleted ones.
 
