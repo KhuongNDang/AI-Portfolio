@@ -192,4 +192,4 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
 # A Dify chatbot in the corner of every page. Empty means no chatbot. The token is
 # public: it is the one in Dify's embed code (Access Point > Embed Into Site), not an API key.
 [dify]
-  token = ""
+  token = "GhK3u2RNdP2rUSrJ"
