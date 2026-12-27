@@ -11,7 +11,7 @@ showSummary: true
 Ask about the rules of pickleball in Danish or English. The answer comes from the rulebook, with the passages it is based on.
 {{< /lead >}}
 
-![The start page of the chatbot, with three example questions and a question box](feature.jpg)
+{{< video src="demo.mp4" poster="feature.jpg" ratio="8/5" caption="One question in Danish and one in English. In the recording and the screenshots, the opened source is shortened to the sentence behind the answer." >}}
 
 {{< button href="https://github.com/KhuongNDang/RAG-chatbot" target="_blank" rel="noopener" >}}
 See the code on GitHub
@@ -22,6 +22,8 @@ See the code on GitHub
 A language model on its own can get rules wrong and still sound certain. This chatbot looks the question up in the Danish pickleball rulebook first, then answers only from what it found. Each statement has a number that points to a passage, so you can open it and check. If the rulebook doesn't cover the question, the chatbot is told to say so.
 
 This approach is called retrieval-augmented generation, or RAG.
+
+![A Danish and an English question, each answered with a numbered source from the rulebook](answer.jpg)
 
 ## How it works
 
@@ -51,7 +53,9 @@ I tested this with 12 English questions whose answers are in the rulebook. Befor
 - **TypeScript** on Node.js, with Express for the server
 - **Google Gemini** (Flash Lite) for translation and answers
 - **multilingual-e5-small** for embeddings, run locally with Transformers.js
-- Plain HTML, CSS and JavaScript for the chat page
+- Plain HTML, CSS and JavaScript for the chat page, which also works on phones
+
+<img src="phone.jpg" alt="The same conversation on a phone" width="260" height="563" loading="lazy">
 
 The chatbot runs on my own computer, so there is no live version here. The [code on GitHub](https://github.com/KhuongNDang/RAG-chatbot) has instructions for running it with your own documents.
 
