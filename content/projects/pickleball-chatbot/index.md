@@ -11,7 +11,7 @@ showSummary: true
 Ask about the rules of pickleball in Danish or English. The answer comes from the rulebook, with the passages it is based on.
 {{< /lead >}}
 
-{{< video src="demo.mp4" poster="feature.jpg" ratio="8/5" caption="One question in Danish and one in English. In the recording and the screenshots, the opened source is shortened to the sentence behind the answer." >}}
+{{< video src="demo.mp4" poster="feature.jpg" ratio="8/5" caption="The chat page is in Danish, and answers follow the language of the question. In the recording and the screenshots, the opened source is shortened to the sentence behind the answer." >}}
 
 {{< button href="https://github.com/KhuongNDang/RAG-chatbot" target="_blank" rel="noopener" >}}
 See the code on GitHub
