@@ -17,7 +17,7 @@ enableStructuredBreadcrumbs = false
 
 replyByEmail = false
 
-# mainSections = ["section1", "section2"]
+mainSections = ["projects"] # what the front page lists
 # robots = ""
 
 disableImageOptimization = false
@@ -188,3 +188,8 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
 
 [advertisement]
   # adsense = ""
+
+# A Dify chatbot in the corner of every page. Empty means no chatbot. The token is
+# public: it is the one in Dify's embed code (Access Point > Embed Into Site), not an API key.
+[dify]
+  token = ""
