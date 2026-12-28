@@ -17,7 +17,9 @@ See the code on GitHub
 
 This was an exercise about coding agents: solve a programming task with one and document the workflow. I used Claude Code with the Claude Sonnet 5.6 model. The app's interface is in Danish.
 
-<img src="phone.jpg" alt="Del Regningen on a phone, showing that Anna and Carl each owe Bo 50 kroner" width="235" height="508" loading="lazy">
+![Del Regningen on a computer, with the form on the left and the result on the right](feature.jpg)
+
+<img src="phone.jpg" alt="Del Regningen on a phone, showing the total and that Carl and Bo owe Anna money" width="260" height="563" loading="lazy">
 
 ## Who did what
 
