@@ -2,20 +2,40 @@
 title: "Pickleball rules chatbot"
 date: 2026-12-27
 summary: "A chatbot that answers questions about pickleball from a Danish rulebook, in Danish or English, and shows the passages behind every answer."
-tags: ["RAG", "TypeScript", "Gemini"]
+tags: ["RAG", "TypeScript", "Gemini", "Dify"]
 showWordCount: false
 showSummary: true
 ---
 
 {{< lead >}}
-Ask about the rules of pickleball in Danish or English. The answer comes from the rulebook, with the passages it is based on.
+Ask about the rules of pickleball in Danish or English. The chatbot looks up the rules first, then answers from what it found.
 {{< /lead >}}
 
-{{< video src="demo.mp4" poster="feature.jpg" ratio="8/5" caption="The chat page is in Danish, and answers follow the language of the question. In the recording and the screenshots, the opened source is shortened to the sentence behind the answer." >}}
+I built this chatbot in two versions. The first is my own code in TypeScript and runs on my computer: that is the one in the video. The second is built in Dify and is online, so you can try it here.
+
+{{< button href="https://udify.app/chatbot/GhK3u2RNdP2rUSrJ" target="_blank" rel="noopener" >}}
+Try the online version
+{{< /button >}}
+
+{{< video src="demo.mp4" poster="feature.jpg" ratio="8/5" caption="The TypeScript version. The chat page is in Danish, and answers follow the language of the question. In the recording and the screenshots, the opened source is shortened to the sentence behind the answer." >}}
 
 {{< button href="https://github.com/KhuongNDang/RAG-chatbot" target="_blank" rel="noopener" >}}
 See the code on GitHub
 {{< /button >}}
+
+## The online version
+
+The online version is made with [Dify](https://dify.ai), a tool for building AI apps without writing the whole app yourself. It is also the chat bubble in the corner of this site. It works in the same way, by finding relevant passages first and answering from them, but there are differences:
+
+| | TypeScript version | Online version |
+|---|---|---|
+| **Answers from** | The Danish rulebook | [My posts about pickleball](/AI-Portfolio/posts/) |
+| **Shows** | The passages behind each statement | A link to the post it used |
+| **Runs on** | My own computer | Dify |
+
+When I publish or edit a post, a GitHub Action sends the change to Dify, so the chatbot stays up to date. If the posts don't cover a question, it is told to say so.
+
+The rest of this page is about the TypeScript version.
 
 ## What it does
 
@@ -57,6 +77,6 @@ I tested this with 12 English questions whose answers are in the rulebook. Befor
 
 <img src="phone.jpg" alt="The same conversation on a phone" width="260" height="563" loading="lazy">
 
-The chatbot runs on my own computer, so there is no live version here. The [code on GitHub](https://github.com/KhuongNDang/RAG-chatbot) has instructions for running it with your own documents.
+The TypeScript version runs only on my own computer. The [code on GitHub](https://github.com/KhuongNDang/RAG-chatbot) has instructions for running it with your own documents.
 
 <small>Court photo by [Laura Tang](https://unsplash.com/@lauratang) on [Unsplash](https://unsplash.com/photos/pickleball-on-blue-and-green-court-9AwSPN41C8U).</small>
