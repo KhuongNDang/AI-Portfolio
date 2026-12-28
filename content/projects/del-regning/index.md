@@ -23,7 +23,7 @@ This was an exercise about coding agents: solve a programming task with one and 
 
 ![Del Regningen on a computer, with the form on the left and the result on the right](feature-v2.jpg)
 
-<img src="phone-v2.jpg" alt="Del Regningen on a phone, showing the total and that Carl and Bo owe Anna money" width="260" height="563" loading="lazy">
+<img src="phone-v3.jpg" alt="Del Regningen on a phone, showing the total and that Carl and Bo owe Anna money" width="260" height="502" loading="lazy">
 
 ## Who did what
 
