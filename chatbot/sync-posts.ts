@@ -1,11 +1,11 @@
-// Keeps a Dify knowledge base identical to the blog posts in content/posts.
+// Keeps a Dify knowledge base identical to the blog posts and project pages.
 // Run by .github/workflows/sync-dify.yaml. Uses only what Node.js includes.
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const POSTS_DIR = "content/posts";
+const SECTIONS = ["posts", "projects"]; // folders below content/
 const SITE_URL = "https://khuongndang.github.io/AI-Portfolio";
 // Bump this when the chunk format or CHUNKING changes, so every post is sent again.
 const FORMAT_VERSION = "1";
@@ -63,7 +63,9 @@ export function toPost(file: string, markdown: string, now = new Date()): Post |
 
   // Every chunk carries the post's title and address, because Dify finds and
   // reads each chunk without the rest of the post.
-  const chunks = [`# ${title}\n\n${intro.trim()}`];
+  // The summary often is the only place that says what a page is about.
+  const opening = [field("summary"), intro.trim()].filter(Boolean).join("\n\n");
+  const chunks = [`# ${title}\n\n${opening}`];
   for (const section of sections) {
     const [heading, ...rest] = section.split("\n");
     // The source list has no answers in it and would only compete with real matches.
@@ -83,7 +85,7 @@ export function makePlan(posts: Post[], documents: DifyDocument[]): Plan {
   const plan: Plan = { create: [], update: [], remove: [] };
   const existing = new Map<string, DifyDocument>();
   for (const document of documents) {
-    const name = /^(posts\/.+\.md) #[0-9a-f]{8}$/.exec(document.name);
+    const name = /^((?:posts|projects)\/.+\.md) #[0-9a-f]{8}$/.exec(document.name);
     if (!name) continue;
     if (existing.has(name[1])) plan.remove.push(document);
     else existing.set(name[1], document);
@@ -100,13 +102,15 @@ export function makePlan(posts: Post[], documents: DifyDocument[]): Plan {
 }
 
 export async function readPosts(root = "."): Promise<Post[]> {
-  const files = await readdir(path.join(root, POSTS_DIR), { recursive: true });
   const posts: Post[] = [];
-  for (const name of files.sort()) {
-    if (!name.endsWith(".md") || path.basename(name) === "_index.md") continue;
-    const file = `posts/${name.split(path.sep).join("/")}`;
-    const post = toPost(file, await readFile(path.join(root, POSTS_DIR, name), "utf8"));
-    if (post) posts.push(post);
+  for (const section of SECTIONS) {
+    const folder = path.join(root, "content", section);
+    for (const name of (await readdir(folder, { recursive: true })).sort()) {
+      if (!name.endsWith(".md") || path.basename(name) === "_index.md") continue;
+      const file = `${section}/${name.split(path.sep).join("/")}`;
+      const post = toPost(file, await readFile(path.join(folder, name), "utf8"));
+      if (post) posts.push(post);
+    }
   }
   return posts;
 }
@@ -197,7 +201,7 @@ export class Dify {
 
 export async function sync(posts: Post[], dify: Dify, technique: string): Promise<void> {
   // A wrong folder or a bad checkout must not empty the knowledge base.
-  if (!posts.length) throw new Error(`No published posts found in ${POSTS_DIR}`);
+  if (!posts.length) throw new Error(`No published posts found in content/`);
   const documents = await dify.listDocuments();
   const plan = makePlan(posts, documents);
   const batches: [string, string][] = [];

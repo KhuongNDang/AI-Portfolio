@@ -17,6 +17,14 @@ test("each section becomes a chunk with the title and the post's address", () =>
   ]);
 });
 
+test("a project page is sent with its own address", () => {
+  const page = toPost("projects/del-regning/index.md", markdown("Hello", 'summary: "Splits a bill."\n'))!;
+  assert.match(page.text, /# The serve\n\nSplits a bill\.\n\nHello/);
+  assert.match(page.text, /AI-Portfolio\/projects\/del-regning\/$/);
+  const old = { id: "1", name: documentName(page), indexing_status: "completed" };
+  assert.deepEqual(makePlan([], [old]).remove, [old]);
+});
+
 test("drafts and future posts are left out", () => {
   assert.equal(toPost("posts/a.md", markdown("x", "draft: true\n")), null);
   assert.equal(toPost("posts/a.md", markdown("x", "date: 2030-01-01\n"), new Date("2026-12-27")), null);
