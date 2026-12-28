@@ -2,7 +2,7 @@
 title: "Pickleball rules chatbot"
 date: 2026-12-27
 summary: "A chatbot that answers questions about pickleball from a Danish rulebook, in Danish or English, and shows the passages behind every answer."
-tags: ["RAG", "TypeScript", "Gemini"]
+tags: ["RAG", "TypeScript", "Claude", "Gemini"]
 showWordCount: false
 showSummary: true
 ---
@@ -13,9 +13,15 @@ Ask about the rules of pickleball in Danish or English. The answer comes from th
 
 {{< video src="demo.mp4" poster="feature.jpg" ratio="8/5" caption="The chat page is in Danish, and answers follow the language of the question. In the recording and the screenshots, the opened source is shortened to the sentence behind the answer." >}}
 
+{{< button href="https://pickleball-chatbot.onrender.com/" target="_blank" rel="noopener" >}}
+Try the chatbot
+{{< /button >}}
+
 {{< button href="https://github.com/KhuongNDang/RAG-chatbot" target="_blank" rel="noopener" >}}
 See the code on GitHub
 {{< /button >}}
+
+The chatbot goes to sleep when nobody is using it, so the page can take a minute or so to open.
 
 ## What it does
 
@@ -34,29 +40,33 @@ flowchart TD
   Q[Your question] --> T[Translated if it is not in the rulebook's language]
   T --> S[Find the 15 closest passages]
   C --> S
-  S --> G[Gemini writes the answer]
+  S --> G[Claude writes the answer]
   G --> R[Answer with numbered sources]
 {{< /mermaid >}}
 
-1. **Preparing the rulebook.** The PDF is split into passages of up to 1,200 characters. A small multilingual model turns each one into an embedding, a list of numbers that represents its meaning. This runs on my own computer.
+1. **Preparing the rulebook.** The PDF is split into passages of up to 1,200 characters. A small multilingual model turns each one into an embedding, a list of numbers that represents its meaning. This model runs inside the app, not at an AI service.
 2. **Finding the right passages.** The question becomes an embedding too, and is compared with every passage. The 15 closest are kept.
-3. **Writing the answer.** Google Gemini gets the question and those passages, and must cite the ones it uses.
+3. **Writing the answer.** Claude Haiku 5.5 gets the question and those passages, and must cite the ones it uses. When I run the chatbot on my own computer, Google Gemini does this part.
 
 ## English questions, Danish rulebook
 
-The first version often failed on English questions. The search missed the right passage, or the answer came back in Danish. Now Gemini translates the question into the rulebook's language before the search, and is told which language to reply in.
+The first version often failed on English questions. The search missed the right passage, or the answer came back in Danish. Now the language model translates the question into the rulebook's language before the search, and is told which language to reply in.
 
-I tested this with 12 English questions whose answers are in the rulebook. Before the change, 5 got a good answer. With translation, all 12 did.
+I tested this with 12 English questions whose answers are in the rulebook. Before the change, 5 got a good answer. With translation, all 12 did. That test was done with Gemini.
 
 ## Built with
 
 - **TypeScript** on Node.js, with Express for the server
-- **Google Gemini** (Flash Lite) for translation and answers
-- **multilingual-e5-small** for embeddings, run locally with Transformers.js
+- **Claude Haiku 5.5** for translation and answers in the live version, and **Google Gemini** (Flash Lite) on my own computer
+- **multilingual-e5-small** for embeddings, run in the app itself with Transformers.js
 - Plain HTML, CSS and JavaScript for the chat page, which also works on phones
 
 <img src="phone.jpg" alt="The same conversation on a phone" width="260" height="563" loading="lazy">
 
-The chatbot runs on my own computer, so there is no live version here. The [code on GitHub](https://github.com/KhuongNDang/RAG-chatbot) has instructions for running it with your own documents.
+## The live version
+
+It runs on Render's free plan. Each visitor can ask 5 questions a minute and 30 a day, so that nobody can use up the credit for the AI service. The rulebook is downloaded from the Danish Tennis Federation when the app is built, and every source you open links to its page in the original.
+
+The [code on GitHub](https://github.com/KhuongNDang/RAG-chatbot) has instructions for running it with your own documents.
 
 <small>Court photo by [Laura Tang](https://unsplash.com/@lauratang) on [Unsplash](https://unsplash.com/photos/pickleball-on-blue-and-green-court-9AwSPN41C8U).</small>
