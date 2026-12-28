@@ -63,7 +63,9 @@ export function toPost(file: string, markdown: string, now = new Date()): Post |
 
   // Every chunk carries the post's title and address, because Dify finds and
   // reads each chunk without the rest of the post.
-  const chunks = [`# ${title}\n\n${intro.trim()}`];
+  // The summary often is the only place that says what a page is about.
+  const opening = [field("summary"), intro.trim()].filter(Boolean).join("\n\n");
+  const chunks = [`# ${title}\n\n${opening}`];
   for (const section of sections) {
     const [heading, ...rest] = section.split("\n");
     // The source list has no answers in it and would only compete with real matches.
