@@ -2,7 +2,7 @@
 
 The chat bubble appears on every page once the Dify app is public. To show it, put the token from Dify's embed code in `config/_default/params.toml` under `[dify]`. The bubble itself is in `layouts/partials/extend-footer.html`.
 
-The posts in `content/posts` are what the chatbot knows. When a change to them reaches `main`, the workflow [Sync posts to Dify](../.github/workflows/sync-dify.yaml) sends new and edited posts to a Dify knowledge base and removes deleted ones.
+The posts in `content/posts` and the project pages in `content/projects` are what the chatbot knows. When a change to them reaches `main`, the workflow [Sync posts to Dify](../.github/workflows/sync-dify.yaml) sends new and edited posts to a Dify knowledge base and removes deleted ones.
 
 - `sync-posts.ts`: the sync. Each `##` section becomes one passage, with the post's title and address added. A "Source" section is left out.
 - `prompt.md`: the chatbot's instructions in Dify.

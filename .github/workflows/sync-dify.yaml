@@ -5,6 +5,7 @@ on:
       - main
     paths:
       - content/posts/**
+      - content/projects/**
       - chatbot/sync-posts.ts
       - .github/workflows/sync-dify.yaml
   workflow_dispatch:
