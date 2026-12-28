@@ -11,15 +11,19 @@ showSummary: true
 Add who is on the trip and who paid for what. The app shows who owes whom.
 {{< /lead >}}
 
+{{< button href="https://khuongndang.github.io/Del-Regning/" target="_blank" rel="noopener" >}}
+Try the app
+{{< /button >}}
+
 {{< button href="https://github.com/KhuongNDang/Del-Regning" target="_blank" rel="noopener" >}}
 See the code on GitHub
 {{< /button >}}
 
 This was an exercise about coding agents: solve a programming task with one and document the workflow. I used Claude Code with the Claude Sonnet 5.6 model. The app's interface is in Danish.
 
-![Del Regningen on a computer, with the form on the left and the result on the right](feature.jpg)
+![Del Regningen on a computer, with the form on the left and the result on the right](feature-v2.jpg)
 
-<img src="phone.jpg" alt="Del Regningen on a phone, showing the total and that Carl and Bo owe Anna money" width="260" height="563" loading="lazy">
+<img src="phone-v2.jpg" alt="Del Regningen on a phone, showing the total and that Carl and Bo owe Anna money" width="260" height="563" loading="lazy">
 
 ## Who did what
 
@@ -46,7 +50,7 @@ The [full workflow notes](https://github.com/KhuongNDang/Del-Regning/blob/main/W
 ## Built with
 
 - **TypeScript**, compiled with `tsc`
-- **Node.js** for a small local server and its built-in test runner
+- **Node.js** for a small local server and its built-in test runner, and **GitHub Pages** for the live version
 - Plain HTML and CSS, with the list saved in the browser
 
-The app runs locally, so there is no live version here.
+You can [try the app in your browser](https://khuongndang.github.io/Del-Regning/). What you enter is saved only in your own browser.
